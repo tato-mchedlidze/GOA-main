@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
-</head>
+<html lang="ka">
+<head><meta charset="UTF-8"><title>Email verification</title></head>
 <body>
-    <h1>verification</h1>
-    <form  >
-
-        <input type="text" name="verification_code" placeholder="Enter verification code">
+    <h1>Email verification</h1>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        <label>Verification code</label>
+        <input type="text" name="verification_code" required>
         <button type="submit">Verify</button>
     </form>
 </body>

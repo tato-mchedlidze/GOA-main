@@ -1,6 +1,7 @@
 from django import forms
 from .models import Post
 
+
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post
@@ -8,7 +9,6 @@ class PostForm(forms.ModelForm):
 
     def clean_description(self):
         description = self.cleaned_data.get('description')
-        if description and len(description) > 100:
-            raise forms.ValidationError("აღწერა არ უნდა აღემატებოდეს 100 სიმბოლოს!")
+        if not description or len(description) > 100:
+            raise forms.ValidationError('აღწერა უნდა იყოს 1-დან 100 სიმბოლომდე!')
         return description
-    
