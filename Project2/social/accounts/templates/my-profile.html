@@ -1,10 +1,59 @@
 <!DOCTYPE html>
 <html lang="ka">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Profile</title>
-<style>body{font-family:Arial;background:#f1f4f8;margin:0;padding:30px}.card{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px;text-align:center}img{width:120px;height:120px;border-radius:50%;object-fit:cover}a{color:#087bd1;margin:8px}form{margin:20px}</style></head>
-<body><div class="card"><h1>My Profile</h1>
-{% if current_user.avatar %}<img src="{{ current_user.avatar.url }}" alt="Profile picture">{% endif %}
-<h2>{{ current_user.username }}</h2><p>{{ current_user.first_name }} {{ current_user.last_name }}</p><p>{{ current_user.email }}</p><p>Age: {{ current_user.age }}</p><p>Phone: {{ current_user.phone }}</p>
-<form method="POST" enctype="multipart/form-data">{% csrf_token %}<label>Profile picture:</label><input type="file" name="avatar" accept="image/*"><button type="submit">Upload</button></form>
-<a href="{% url 'profile_edit' %}">Edit profile</a><a href="{% url 'post_list' %}">Home</a><a href="{% url 'global_chat' %}">Global chat</a><a href="{% url 'logout' %}">Logout</a>
-</div></body></html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Profile</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f4f8;
+            margin: 0;
+            padding: 30px
+        }
+
+        .card {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center
+        }
+
+        img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover
+        }
+
+        a {
+            color: #087bd1;
+            margin: 8px
+        }
+
+        form {
+            margin: 20px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>My Profile</h1>
+        {% if current_user.avatar %}<img src="{{ current_user.avatar.url }}" alt="Profile picture">{% endif %}
+        <h2>{{ current_user.username }}</h2>
+        <p>{{ current_user.first_name }} {{ current_user.last_name }}</p>
+        <p>{{ current_user.email }}</p>
+        <p>Age: {{ current_user.age }}</p>
+        <p>Phone: {{ current_user.phone }}</p>
+        <form method="POST" enctype="multipart/form-data">{% csrf_token %}<label>Profile picture:</label><input
+                type="file" name="avatar" accept="image/*"><button type="submit">Upload</button></form>
+        <a href="{% url 'profile_edit' %}">Edit profile</a><a href="{% url 'post_list' %}">Home</a><a
+            href="{% url 'global_chat' %}">Global chat</a><a href="{% url 'logout' %}">Logout</a>
+    </div>
+</body>
+
+</html>
